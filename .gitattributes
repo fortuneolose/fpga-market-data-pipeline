@@ -1,0 +1,7 @@
+*.sv text eol=lf
+*.py text eol=lf
+*.tcl text eol=lf
+*.md text eol=lf
+*.mp4 binary
+*.png binary
+*.rpt text eol=lf

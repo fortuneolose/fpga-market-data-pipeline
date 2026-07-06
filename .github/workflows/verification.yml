@@ -1,0 +1,25 @@
+name: verification
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install simulator and Python dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog verilator
+          pip install -r requirements.txt
+      - name: Unit tests
+        run: PYTHONPATH=python pytest -q
+      - name: RTL regression
+        run: make -C sim
+      - name: RTL lint
+        run: verilator --lint-only --timing -Wall -Wno-fatal rtl/udp_market_pipeline.sv

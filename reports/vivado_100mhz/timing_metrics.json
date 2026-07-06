@@ -1,0 +1,5 @@
+{
+  "part": "xc7a100tcsg324-1", "constraint_period_ns": 10.0,
+  "wns_ns": 0.316, "critical_path_ns": 9.684,
+  "estimated_fmax_mhz": 103.26311441553078
+}
